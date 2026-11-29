@@ -1,0 +1,81 @@
+# the details of a movie: the cover, the title, the duration; the description (one line), over it the running text of the whole
+# description (it starts at the same place)
+- table:
+    columns: [630]
+    rows: [375, 5, 80, 40, 345]
+    body:
+      - row:
+          # the cover
+          - cell:
+              children:
+                - widget:
+                    alphatest: "blend"
+                    cornerRadius: "$radius_cover"
+                    render: "COCCover"
+                    source: "Service"
+                    transparent: "1"
+      - row:
+          - cell: {}
+      - row:
+          # the title
+          - cell:
+              children:
+                - widget:
+                    font: "$md_headline_small_emphasized"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "COCEventName"
+                          text: "Name"
+      - row:
+          # the duration
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_medium_emphasized"
+                    position: "0,0"
+                    render: "Label"
+                    size: "280,40"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "ServiceTime"
+                          text: "Duration"
+                      - convert:
+                          type: "ClockToText"
+                          text: "InMinutes"
+      - row:
+          # the description, the running text
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_medium_emphasized"
+                    noWrap: "1"
+                    position: "0,0"
+                    render: "Label"
+                    size: "e,40"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCEventName"
+                          text: "Description"
+                - widget:
+                    font: "$md_body_small"
+                    options: "movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100"
+                    render: "COCRunningText"
+                    size2: "630,290"
+                    source: "Service"
+                    transparent: "1"
+                    children:
+                      - convert:
+                          type: "COCEventName"
+                          text: "ShortAndExtendedDescription"

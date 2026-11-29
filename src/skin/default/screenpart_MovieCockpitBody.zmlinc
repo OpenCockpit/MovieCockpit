@@ -1,0 +1,85 @@
+# MovieCockpit: the sort mode and the disk space over the list (10 px over the body); under them the list of the movies with
+# its pager (the loading icon over it), a line, the details of the movie (screenpart_MovieDetails)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    position: "0,-10"
+    width: "$width"
+    height: "$height+10"
+    columns: [1200, "*", 1, 14, 630]
+    rows: [38, 12, "*"]
+    body:
+      - row:
+          # the sort mode, the disk space
+          - cell:
+              children:
+                - ePixmap:
+                    alphatest: "blend"
+                    pixmap: "~/../images/sort.svg"
+                    position: "0,0"
+                    scale: "scale"
+                    size: "38,38"
+                    transparent: "1"
+                - widget:
+                    font: "$md_label_medium"
+                    halign: "left"
+                    name: "sort_mode"
+                    position: "50,0"
+                    size: "510,38"
+                    transparent: "1"
+                    valign: "center"
+                - ePixmap:
+                    alphatest: "blend"
+                    pixmap: "~/../images/hardisk.svg"
+                    position: "570,0"
+                    scale: "scale"
+                    size: "38,38"
+                    transparent: "1"
+                - widget:
+                    font: "$md_label_medium"
+                    halign: "left"
+                    position: "620,0"
+                    render: "Label"
+                    size: "580,38"
+                    source: "DiskSpace"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCDiskSpaceInfo"
+                          text: "SpaceInfo"
+          - cell: {colspan: 4}
+      - row:
+          - cell: {colspan: 5}
+      - row:
+          # the movies, their pager, the loading icon
+          - cell:
+              children:
+                - xmlinc:
+                    file: "screenpart_MovieList.ymlinc"
+                    position: "0,0"
+                - xmlinc:
+                    file: "screenpart_Pager.ymlinc"
+                    position: "0,e-25"
+                    size: "e,25"
+                    connection: "list"
+                - widget:
+                    alphatest: "blend"
+                    name: "pic_loading"
+                    position: "529,301"
+                    size: "100,100"
+                    zPosition: "3"
+          - cell: {}
+          # the line
+          - cell:
+              children:
+                - eLabel:
+                    backgroundColor: "md_outline_variant"
+                    zPosition: "-5"
+          - cell: {}
+          # the details of the movie
+          - cell:
+              children:
+                - xmlinc:
+                    file: "screenpart_MovieDetails.ymlinc"
+                    position: "0,0"
