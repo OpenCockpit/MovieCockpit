@@ -7,7 +7,8 @@
     width: "$width"
     height: "$height+10"
     columns: [1200, "*", 1, 14, 630]
-    rows: [38, 12, "*"]
+    rows: [38, "*"]
+    spacing: "0,12"
     body:
       - row:
           # the sort mode, the disk space
@@ -49,8 +50,6 @@
                           type: "COCDiskSpaceInfo"
                           text: "SpaceInfo"
           - cell: {colspan: 4}
-      - row:
-          - cell: {colspan: 5}
       - row:
           # the movies, their pager, the loading icon
           - cell:

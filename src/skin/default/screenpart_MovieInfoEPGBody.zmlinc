@@ -6,7 +6,8 @@
     width: "$width"
     height: "$height"
     columns: [250, 471, 100, 30, 110, "*", 250]
-    rows: [46, 7, "*"]
+    rows: [46, "*"]
+    spacing: "0,7"
     body:
       - row:
           # the date
@@ -87,8 +88,6 @@
                       - convert:
                           type: "ClockToText"
                           text: "InMinutes"
-      - row:
-          - cell: {colspan: 7}
       - row:
           # the description, the running text
           - cell:

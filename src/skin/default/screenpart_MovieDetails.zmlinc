@@ -4,7 +4,7 @@
 - param: {name: "height"}
 - table:
     columns: [630]
-    rows: [375, 5, 80, 40, 345]
+    rows: [375, 80, 40, 345]
     body:
       - row:
           # the cover
@@ -16,8 +16,6 @@
                     render: "COCCover"
                     source: "Service"
                     transparent: "1"
-      - row:
-          - cell: {}
       - row:
           # the title
           - cell:

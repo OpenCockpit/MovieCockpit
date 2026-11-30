@@ -92,17 +92,17 @@
 		<widget alphatest="blend" name="pic_loading" position="559,431" size="100,100" zPosition="3"/>
 		<eLabel backgroundColor="md_outline_variant" position="1245,130" size="1,869" zPosition="-5"/>
 		<widget alphatest="blend" cornerRadius="12" position="1260,130" render="COCCover" size="630,375" source="Service" transparent="1"/>
-		<widget font="RobotoMedium;36" position="1260,510" render="Label" size="630,80" source="Service" transparent="1" valign="center" zPosition="2">
+		<widget font="RobotoMedium;36" position="1260,505" render="Label" size="630,80" source="Service" transparent="1" valign="center" zPosition="2">
 			<convert type="COCEventName">Name</convert>
 		</widget>
-		<widget font="RobotoMedium;30" position="1260,590" render="Label" size="280,40" source="Service" transparent="1" valign="center" zPosition="2">
+		<widget font="RobotoMedium;30" position="1260,585" render="Label" size="280,40" source="Service" transparent="1" valign="center" zPosition="2">
 			<convert type="ServiceTime">Duration</convert>
 			<convert type="ClockToText">InMinutes</convert>
 		</widget>
-		<widget font="RobotoMedium;30" noWrap="1" position="1260,630" render="Label" size="630,40" source="Service" transparent="1" valign="center">
+		<widget font="RobotoMedium;30" noWrap="1" position="1260,625" render="Label" size="630,40" source="Service" transparent="1" valign="center">
 			<convert type="COCEventName">Description</convert>
 		</widget>
-		<widget font="Roboto;26" options="movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100" position="1260,630" render="COCRunningText" size="630,345" size2="630,290" source="Service" transparent="1">
+		<widget font="Roboto;26" options="movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100" position="1260,625" render="COCRunningText" size="630,345" size2="630,290" source="Service" transparent="1">
 			<convert type="COCEventName">ShortAndExtendedDescription</convert>
 		</widget>
 	</screen>
