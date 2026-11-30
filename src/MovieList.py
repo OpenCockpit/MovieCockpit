@@ -28,7 +28,7 @@ from .RecordingUtils import getDownloadRecordingJob, isRecording
 from .PathUtils import isInTrashcan
 
 
-# Extended fields appended after the raw FILE_IDX_* tuple (0-19) for the "list" Source
+# Extended fields appended after the raw FILE_IDX_* tuple (0-19, the columns after it are cut off) for the "list" Source
 # consumed by the skin's TemplatedMultiContentEx convert block. Indices are duplicated
 # as literals in skin/default/skin.xml (a skin <convert> eval has no access to these
 # module constants) - keep both in sync when changing this layout.
@@ -585,5 +585,7 @@ class MovieList(List, Sorting, ServiceCenter):
         # meant to disappear for anything that isn't a movie file - the same
         # mechanism is what makes only one of the three per-category bars
         # below (see splitProgressByCategory()) ever actually paint.
-        return afile + (name, date_text, progress_normal, file_icon, picon, color, color_sel,
-                        progress_recording, progress_marked)
+        # the cache row up to ROW_IDX_NAME only: the cache can have more columns (CacheColumns, e.g. trashed), and the fields below have to stay
+        # where the skin expects them
+        return tuple(afile[:ROW_IDX_NAME]) + (name, date_text, progress_normal, file_icon, picon, color, color_sel,
+                                              progress_recording, progress_marked)

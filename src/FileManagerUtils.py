@@ -67,6 +67,7 @@ FILE_IDX_SIZE = 16
 FILE_IDX_CUTS = 17
 FILE_IDX_SORT = 18
 FILE_IDX_HOSTNAME = 19
+FILE_IDX_TRASHED = 20   # when it was moved into the trashcan (0: not in it, or a row of an older version): purgeTrashcan needs no disk for it
 
 # file types
 MDC_TYPE_FILE = 1
