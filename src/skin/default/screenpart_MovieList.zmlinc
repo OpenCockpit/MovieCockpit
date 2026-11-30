@@ -1,5 +1,7 @@
 # the list of the recordings and directories: a row an entry, with its icons, its name, its progress and its date and
 # length; the row is as wide as the list (e: the width of the item, COCTemplatedMultiContentEx sets it when the list is drawn)
+- param: {name: "width"}
+- param: {name: "height"}
 - list:
     backgroundColorSelected: "$backgroundColorSelected"
     foregroundColorSelected: "$foregroundColorSelected"

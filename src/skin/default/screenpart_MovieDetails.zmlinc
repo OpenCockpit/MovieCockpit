@@ -1,5 +1,7 @@
 # the details of a movie: the cover, the title, the duration; the description (one line), over it the running text of the whole
 # description (it starts at the same place)
+- param: {name: "width"}
+- param: {name: "height"}
 - table:
     columns: [630]
     rows: [375, 5, 80, 40, 345]

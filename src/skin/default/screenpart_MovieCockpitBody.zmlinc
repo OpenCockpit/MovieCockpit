@@ -58,10 +58,13 @@
                 - xmlinc:
                     file: "screenpart_MovieList.ymlinc"
                     position: "0,0"
+                    width: "e"
+                    height: "e"
                 - xmlinc:
                     file: "screenpart_Pager.ymlinc"
                     position: "0,e-25"
-                    size: "e,25"
+                    width: "e"
+                    height: "25"
                     connection: "list"
                 - widget:
                     alphatest: "blend"
@@ -83,3 +86,5 @@
                 - xmlinc:
                     file: "screenpart_MovieDetails.ymlinc"
                     position: "0,0"
+                    width: "e"
+                    height: "e"
