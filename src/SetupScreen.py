@@ -8,13 +8,17 @@ from Screens.Setup import Setup
 from .__init__ import _
 from .Version import PLUGIN
 from .Debug import logger, log_levels, setLogLevel
+from .DirectorySetup import DirectorySetup
 
 
-class SetupScreen(Setup):
+class SetupScreen(DirectorySetup, Setup):
 
     def __init__(self, session):
         Setup.__init__(self, session, setup="moviecockpit", plugin="Extensions/MovieCockpit", PluginLanguageDomain=PLUGIN)
         self.setTitle(PLUGIN + " - " + _("Setup"))
+
+    def directoryBookmarks(self):
+        return config.plugins.moviecockpit.bookmarks
 
     def keySave(self):
         setLogLevel(log_levels[config.plugins.moviecockpit.debug_log_level.value])

@@ -13,7 +13,6 @@ from Screens.Screen import Screen, ScreenSummary
 from Screens.HelpMenu import HelpableScreen
 from Screens.MessageBox import MessageBox
 from Screens.TimerEdit import TimerEditList
-from Screens.LocationBox import LocationBox
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Plugins.SystemPlugins.MountCockpit.MountCockpit import MountCockpit
@@ -38,9 +37,10 @@ from .FileManagerProgress import FileManagerProgress
 from .Loading import Loading
 from .RecordingInfo import RecordingInfo
 from .FileUtils import deleteFile, createDirectory, touchFile
-from .PathUtils import getMoveFromTrashcanTarget, isInTrashcan
+from .PathUtils import getMoveFromTrashcanTarget, isInTrashcan, isInside
 from .DelayTimer import DelayTimer
 from .PluginUtils import getPlugin, WHERE_MEDIATHEK_SEARCH, WHERE_TMDB_MOVIELIST
+from .DirectorySetup import SYSTEM_DIRS, openDirectoryBrowser
 
 
 RELOAD_BATCH_DELAY = 500    # ms the list waits for the next callback while more file operations are queued
@@ -143,6 +143,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         self.file_op_failed = []
         self.file_op_recording = []
         self.file_op_itself = []
+        self.closed = False     # set by exit(): file jobs still call back (execFileOpCallback) after the screen is gone
 
         self.tmdb_plugin = getPlugin(WHERE_TMDB_MOVIELIST)
         self.mediathek_plugin = getPlugin(WHERE_MEDIATHEK_SEARCH)
@@ -171,7 +172,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         logger.info("return_dir: %s, return_path: %s",
                     self.return_dir, self.return_path)
         self.loading.stop()
-        if self.movie_list is None:
+        if self.closed:
             logger.debug("screen already closed, skipping reload")
             return
         if not self.movie_list.file_list:
@@ -203,6 +204,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def exit(self, reload_moviecockpit=False):
         logger.info("reload_moviecockpit: %s", reload_moviecockpit)
+        self.closed = True
         self.delay_timer.stop()
         self.reload_list_timer.stop()
         self.close(self.session, reload_moviecockpit)
@@ -229,7 +231,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def showMovieInfoEPG(self):
         afile = self.movie_list.getCurrentSelection()
-        if afile and afile[FILE_IDX_EXT] in ALL_VIDEO or afile[FILE_IDX_TYPE] == FILE_TYPE_DIR:
+        if afile and (afile[FILE_IDX_EXT] in ALL_VIDEO or afile[FILE_IDX_TYPE] == FILE_TYPE_DIR):
             service = getService(afile[FILE_IDX_PATH], afile[FILE_IDX_NAME])
             self.session.openWithCallback(self.showMovieInfoEPGCallback, MovieInfoEPG,
                                           afile[FILE_IDX_NAME], service, self.movie_list, self.tmdb_plugin, self.mediathek_plugin)
@@ -249,7 +251,8 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def showMediathekDownloads(self):
         afile = self.movie_list.getCurrentSelection()
-        self.mediathek_plugin(self.session, afile[FILE_IDX_NAME])
+        if afile and self.mediathek_plugin:
+            self.mediathek_plugin(self.session, afile[FILE_IDX_NAME])
 
     def showMovieInfoTMDB(self):
         path = name = ""
@@ -276,7 +279,8 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def showRecordingInfo(self):
         afile = self.movie_list.getCurrentSelection()
-        self.session.open(RecordingInfo, afile)
+        if afile:
+            self.session.open(RecordingInfo, afile)
 
     def changeDir(self, target_dir, target_path=""):
         logger.debug("target_dir: %s, target_path: %s",
@@ -343,7 +347,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
                 title += _("Videos")
             bookmarks = MountCockpit.getInstance().getMountedBookmarks(ID)
             for bookmark in bookmarks:
-                if current_dir.startswith(bookmark):
+                if isInside(current_dir, bookmark):
                     title_dir = current_dir[len(bookmark) + 1:]
                     if title_dir == ".Trash" or title_dir.startswith(".Trash/"):
                         title_dir = title_dir[len(".Trash") + 1:]
@@ -439,7 +443,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         if adir not in MountCockpit.getInstance().getMountedBookmarks(ID):
             touchFile(adir)
             FileManager.getInstance(ID).loadDatabaseFile(adir)
-        self.movie_list.loadList()
+        # no loadList() here: the list is shown again before this callback, and onDialogShow() reloads it (onDatabaseLoaded)
 
     def openContextMenu(self):
         self.menu(
@@ -449,11 +453,13 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         )
 
     def openPluginsMenu(self):
+        # the selected entry; none in an empty folder (getFile() is [] for a path that is not in the list): the menu without a service
+        afile = self.movie_list.getCurrentSelection()
+        service = getService(afile[FILE_IDX_PATH], afile[FILE_IDX_NAME]) if afile else None
         self.menu(
             MENU_PLUGINS,
             self.movie_list.getCurrentDir(),
-            getService(self.return_path, self.movie_list.getFile(
-                self.return_path)[FILE_IDX_NAME])
+            service
         )
 
     def openSetupScreen(self):
@@ -481,11 +487,13 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def createDir(self, dirname):
         logger.info("dirname: %s, return_path: %s", dirname, self.return_path)
-        if dirname:
-            adir = os.path.join(os.path.dirname(self.return_path), dirname)
+        # in the folder of the selected entry, or in the one shown when nothing is selected (empty folder): not relative to the working directory
+        parent_dir = os.path.dirname(self.return_path) if self.return_path else self.movie_list.getCurrentDir()
+        if dirname and parent_dir:
+            adir = os.path.join(parent_dir, dirname)
             logger.debug("adir: %s", adir)
             createDirectory(adir)
-            FileManager(ID).loadDatabaseFile(adir)
+            FileManager.getInstance(ID).loadDatabaseFile(adir)
             self.movie_list.updateSortMode(adir, "1")
 
     def reloadCache(self):
@@ -502,21 +510,9 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
             self.session.open(FileManagerProgress, FILE_OP_LOAD)
 
     def selectDirectory(self, callback, title):
-        logger.debug("bookmarks: %s",
-                     config.plugins.moviecockpit.bookmarks.value)
-        self.session.openWithCallback(
-            callback,
-            LocationBox,
-            windowTitle=title,
-            text=_("Select directory"),
-            currDir=MountCockpit.getInstance().getHomeDir(ID),
-            bookmarks=config.plugins.moviecockpit.bookmarks,
-            autoAdd=False,
-            editDir=True,
-            inhibitDirs=["/bin", "/boot", "/dev", "/etc", "/home",
-                         "/lib", "/proc", "/run", "/sbin", "/sys", "/usr", "/var"],
-            minFree=None
-        )
+        logger.debug("bookmarks: %s", config.plugins.moviecockpit.bookmarks.value)
+        openDirectoryBrowser(self.session, callback, title, current=MountCockpit.getInstance().getHomeDir(ID), bookmarks=config.plugins.moviecockpit.bookmarks,
+                             inhibitDirs=SYSTEM_DIRS)
 
     def stopRecordings(self):
         logger.info("...")
@@ -699,6 +695,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         if os.path.exists(archive_source_dir) and os.path.exists(archive_target_dir):
             FileManager.getInstance(ID).archive(
                 callback=self.execFileOpCallback)
+            self.showQueuedFileOps()
             self.showFileManagerProgress()
         else:
             self.session.open(
@@ -722,6 +719,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         if response:
             FileManager.getInstance(ID).purgeTrashcan(
                 0, self.execFileOpCallback)
+            self.showQueuedFileOps()
 
     def removeCutListMarkers(self):
         logger.info("...")
@@ -735,11 +733,19 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         for file_op, path, target_dir in file_ops_list:
             FileManager.getInstance(ID).execFileOp(
                 file_op, path, target_dir, self.execFileOpCallback)
+        self.showQueuedFileOps()
+
+    def showQueuedFileOps(self):
+        """The files that just got a job are shown with it at once, and are no longer selected: the list reads the jobs
+        (getLockList) only when it is built, and a job that is queued behind a running one gets no callback until it has run."""
+        if not self.closed:
+            self.movie_list.unselectAll()
+            self.movie_list.invalidateList()
 
     def execFileOpCallback(self, file_op, path, target_dir, error):
         logger.info("file_op: %s, path: %s, target_dir: %s, error: %s, self.return_path: %s",
                     file_op, path, target_dir, error, self.return_path)
-        if self.movie_list is None:
+        if self.closed:
             logger.debug("screen already closed, skipping callback")
             return
         # execFileOps() fires this callback once per file, and loadList()
