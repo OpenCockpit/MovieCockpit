@@ -2,14 +2,14 @@ screen:
   name: "MovieCockpit"
   position: "fill"
   children:
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "center"
         width: "$window_full_width"
         height: "$window_full_height"
         window_inset_x: "$window_full_body_x"
-    - xmlinc:
-        file: "screenpart_MovieCockpitBody.ymlinc"
+    - include:
+        file: "screenpart_MovieCockpitBody"
         position: "$window_full_body_x,$window_full_body_y"
         width: "$window_full_body_width"
         height: "$window_full_body_height"

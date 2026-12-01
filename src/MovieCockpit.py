@@ -171,10 +171,10 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
     def loadList(self):
         logger.info("return_dir: %s, return_path: %s",
                     self.return_dir, self.return_path)
-        self.loading.stop()
-        if self.closed:
+        if self.isClosed():
             logger.debug("screen already closed, skipping reload")
             return
+        self.loading.stop()
         if not self.movie_list.file_list:
             logger.debug("file_list is empty")
             # first load after the plugin was opened: start at home, or - if the user wants the last directory - only
@@ -201,6 +201,11 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
     def createSummary(self):
         return MovieCockpitSummary
+
+    def isClosed(self):
+        """The screen is gone: exit() set closed, or the session closed it, whose doClose() sets every attribute to None -
+        closed too, which is false (a file job that called back after that found the timer None)."""
+        return self.closed is not False
 
     def exit(self, reload_moviecockpit=False):
         logger.info("reload_moviecockpit: %s", reload_moviecockpit)
@@ -738,14 +743,14 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
     def showQueuedFileOps(self):
         """The files that just got a job are shown with it at once, and are no longer selected: the list reads the jobs
         (getLockList) only when it is built, and a job that is queued behind a running one gets no callback until it has run."""
-        if not self.closed:
+        if not self.isClosed():
             self.movie_list.unselectAll()
             self.movie_list.invalidateList()
 
     def execFileOpCallback(self, file_op, path, target_dir, error):
         logger.info("file_op: %s, path: %s, target_dir: %s, error: %s, self.return_path: %s",
                     file_op, path, target_dir, error, self.return_path)
-        if self.closed:
+        if self.isClosed():
             logger.debug("screen already closed, skipping callback")
             return
         # execFileOps() fires this callback once per file, and loadList()

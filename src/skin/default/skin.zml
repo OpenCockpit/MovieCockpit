@@ -1,25 +1,25 @@
 skin:
   children:
-    - xmlinc:
-        file: "globals.ymlinc"
-    - xmlinc:
-        file: "display_globals.ymlinc"
-    - xmlinc:
-        file: "screen_MovieCockpit.ymlinc"
-    - xmlinc:
-        file: "screen_MovieCockpitSummary.ymlinc"
-    - xmlinc:
-        file: "screen_MovieInfoEPG.ymlinc"
-    - xmlinc:
-        file: "screen_RecordingInfo.ymlinc"
-    - xmlinc:
-        file: "screen_FileManagerProgress.ymlinc"
-    - xmlinc:
-        file: "screen_CockpitPlayer.ymlinc"
+    - include:
+        file: "globals"
+    - include:
+        file: "display_globals"
+    - include:
+        file: "screen_MovieCockpit"
+    - include:
+        file: "screen_MovieCockpitSummary"
+    - include:
+        file: "screen_MovieInfoEPG"
+    - include:
+        file: "screen_RecordingInfo"
+    - include:
+        file: "screen_FileManagerProgress"
+    - include:
+        file: "screen_CockpitPlayer"
         imagepath: "/usr/lib/enigma2/python/Plugins/SystemPlugins/ComponentsCockpit/skin/images"
-    - xmlinc:
-        file: "screen_CockpitPlayerSummary.ymlinc"
-    - xmlinc:
-        file: "screen_ScreenPVRState.ymlinc"
-    - xmlinc:
-        file: "screen_BufferingProgress.ymlinc"
+    - include:
+        file: "screen_CockpitPlayerSummary"
+    - include:
+        file: "screen_ScreenPVRState"
+    - include:
+        file: "screen_BufferingProgress"

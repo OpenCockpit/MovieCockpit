@@ -54,13 +54,13 @@
           # the movies, their pager, the loading icon
           - cell:
               children:
-                - xmlinc:
-                    file: "screenpart_MovieList.ymlinc"
+                - include:
+                    file: "screenpart_MovieList"
                     position: "0,0"
                     width: "e"
                     height: "e"
-                - xmlinc:
-                    file: "screenpart_Pager.ymlinc"
+                - include:
+                    file: "screenpart_Pager"
                     position: "0,e-25"
                     width: "e"
                     height: "25"
@@ -82,8 +82,8 @@
           # the details of the movie
           - cell:
               children:
-                - xmlinc:
-                    file: "screenpart_MovieDetails.ymlinc"
+                - include:
+                    file: "screenpart_MovieDetails"
                     position: "0,0"
                     width: "e"
                     height: "e"
