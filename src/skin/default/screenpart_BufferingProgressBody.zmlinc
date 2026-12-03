@@ -1,0 +1,18 @@
+# the content of the screen BufferingProgress
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    alphatest: "off"
+                    name: "pic"
+                    position: "center,center"
+                    size: "100,100"
+                    transparent: "0"

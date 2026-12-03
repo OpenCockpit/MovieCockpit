@@ -3,13 +3,8 @@ screen:
   position: "fill"
   children:
     - include:
-        file: "screenpart_Window"
-        position: "center"
-        width: "$window_full_width"
-        height: "$window_full_height"
-        window_inset_x: "$window_full_body_x"
-    - include:
-        file: "screenpart_MovieCockpitBody"
-        position: "$window_full_body_x,$window_full_body_y"
-        width: "$window_full_body_width"
-        height: "$window_full_body_height"
+        file: "screenpart_ScreenFull"
+        position: "0,0"
+        width: "$screen_width"
+        height: "$screen_height"
+        content: "screenpart_MovieCockpitBody"

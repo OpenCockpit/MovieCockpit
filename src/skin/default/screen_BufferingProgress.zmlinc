@@ -1,11 +1,10 @@
-- screen:
-    name: "BufferingProgress"
-    position: "center,center"
-    size: "100,100"
-    children:
-      - widget:
-          alphatest: "off"
-          name: "pic"
-          position: "center,center"
-          size: "100,100"
-          transparent: "0"
+screen:
+  name: "BufferingProgress"
+  position: "center,center"
+  size: "100,100"
+  children:
+    - include:
+        file: "screenpart_BufferingProgressBody"
+        position: "0,0"
+        width: "$screen_width"
+        height: "$screen_height"
