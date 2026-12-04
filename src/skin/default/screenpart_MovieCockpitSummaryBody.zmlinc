@@ -15,7 +15,7 @@
                     halign: "center"
                     position: "0,0"
                     render: "Label"
-                    size: "$screen_width-4,$screen_height-70"
+                    size: "$width-4,$height-70"
                     source: "parent.Service"
                     transparent: "1"
                     valign: "center"
@@ -27,7 +27,7 @@
                 - widget:
                     font: "$F_bigger"
                     halign: "left"
-                    position: "0,$screen_height-70"
+                    position: "0,$height-70"
                     render: "Label"
                     size: "220,70"
                     source: "parent.Service"
@@ -40,9 +40,9 @@
                 - widget:
                     font: "$F_bigger"
                     halign: "right"
-                    position: "220,$screen_height-70"
+                    position: "220,$height-70"
                     render: "Label"
-                    size: "$screen_width-4-220,70"
+                    size: "$width-4-220,70"
                     source: "parent.Service"
                     transparent: "1"
                     valign: "center"
@@ -54,7 +54,7 @@
                 - widget:
                     name: "background"
                     position: "0,0"
-                    size: "$screen_width,$screen_height"
+                    size: "$width,$height"
                     zPosition: "3"
                 - widget:
                     alphatest: "blend"
