@@ -504,6 +504,9 @@ msgstr "Ricaricare la cache SQL?"
 msgid "Stop recording(s)"
 msgstr "Arrestare le registrazioni"
 
+msgid "Cancel download(s)"
+msgstr "Annullare i download"
+
 msgid "Permanently delete the selected video file(s) or dir(s)"
 msgstr "Rimuovere definitivamente video/directory selezionati"
 

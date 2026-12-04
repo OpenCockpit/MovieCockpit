@@ -196,6 +196,9 @@ msgstr ""
 msgid "Stop recording(s)"
 msgstr ""
 
+msgid "Cancel download(s)"
+msgstr ""
+
 msgid "Permanently delete the selected video file(s) or dir(s)"
 msgstr ""
 

@@ -22,7 +22,7 @@ from .Debug import logger
 from .Version import ID
 from .__init__ import _
 from .CockpitContextMenu import CockpitContextMenu, MENU_FUNCTIONS, MENU_PLUGINS
-from .RecordingUtils import isRecording, isRecordingIn, getRecordingsBelow, stopRecording
+from .RecordingUtils import isRecording, isRecordingIn, isDownloadRecording, getRecordingsBelow, stopRecording
 from .CutList import CutList
 from .FileManagerUtils import FILE_OP_DELETE, FILE_OP_MOVE, FILE_OP_COPY, FILE_OP_LOAD, FILE_OP_ERROR_NO_DISKSPACE, FILE_OP_ERROR, FILE_OP_ERROR_RECORDING, FILE_OP_ERROR_INTO_ITSELF
 from .FileManagerUtils import FILE_TYPE_DIR, FILE_TYPE_LINK, FILE_IDX_DIR, FILE_IDX_TYPE, FILE_IDX_PATH, FILE_IDX_EXT, FILE_IDX_NAME
@@ -539,21 +539,42 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
                 stopRecording(path, delete)
                 Recording.getInstance().removeBlock(path)
             # the recorder writes .meta, .eit and .ap when it ends: what is deleted or moved must wait for that (it left them behind)
-            self.waitForRecordingsToEnd(self.recordings_to_stop, self.deleteMoviesQuery)
+            self.waitForRecordingsToEnd(self.recordings_to_stop, self.recordingsStopped)
 
     def waitForRecordingsToEnd(self, paths, callback, tries=40):
-        """callback() when none of the recordings runs any more, or after 20 s (the file manager does not touch a recording that runs)."""
+        """callback() when none of the recordings runs any more, or after 20 s (the file manager does not touch a recording that runs).
+        Not when the screen has been closed meanwhile: there is nothing left to do it with."""
+        if self.isClosed():
+            logger.debug("screen already closed, skipping: %s", paths)
+            return
         if tries > 0 and any(isRecording(path) for path in paths):
             DelayTimer(500, self.waitForRecordingsToEnd, paths, callback, tries - 1)
             return
         callback()
 
+    def recordingsStopped(self):
+        """On with the deletion. A cancelled download may have removed its file itself: there is nothing to delete of it any more, and the
+        list still shows it."""
+        gone = [path for path in self.recordings_to_stop if not os.path.exists(path)]
+        if gone:
+            logger.debug("removed with their download: %s", gone)
+            self.file_ops_list[:] = [file_op for file_op in self.file_ops_list if file_op[1] not in gone]
+            self.movie_list.loadList(self.return_dir, self.return_path)
+        self.deleteMoviesQuery()
+
     def stopRecordingsQuery(self, delete=True):
-        file_names = self.createMovieList(self.recordings_to_stop)
+        # a download is not a recording of a channel: it is cancelled, and the question says so
+        downloads = [path for path in self.recordings_to_stop if isDownloadRecording(path)]
+        recordings = [path for path in self.recordings_to_stop if path not in downloads]
+        questions = []
+        if recordings:
+            questions.append(_("Stop recording(s)") + "?\n" + self.createMovieList(recordings))
+        if downloads:
+            questions.append(_("Cancel download(s)") + "?\n" + self.createMovieList(downloads))
         self.session.openWithCallback(
             boundFunction(self.stopRecordingsResponse, delete),
             MessageBox,
-            _("Stop recording(s)") + "?\n" + file_names,
+            "\n\n".join(questions),
             MessageBox.TYPE_YESNO
         )
 

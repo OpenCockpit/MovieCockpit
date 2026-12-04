@@ -196,6 +196,9 @@ msgstr "Verzeichnis-Auswahl"
 msgid "Stop recording(s)"
 msgstr "Beende Aufnahme(n)"
 
+msgid "Cancel download(s)"
+msgstr "Download(s) abbrechen"
+
 msgid "Permanently delete the selected video file(s) or dir(s)"
 msgstr "Endgültig die ausgewählte(n) Film-Datei(en) oder Verzeichnis(se) löschen"
 
