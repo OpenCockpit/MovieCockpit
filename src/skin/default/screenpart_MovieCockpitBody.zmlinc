@@ -1,0 +1,116 @@
+# MovieCockpit: the sort mode and the disk space over the list; under them the list of the movies with
+# its pager (the loading icon over it), a line, the details of the movie (screenpart_MovieDetails)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: [1200, "*", 1, 14, 630]
+    rows: [38, "*"]
+    spacing: "0,12"
+    body:
+      - row:
+          # the sort mode, the disk space
+          - cell:
+              children:
+                - table:
+                    columns: [38, 12, 510, 10, 38, 12, 580]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - ePixmap:
+                                    alphatest: "blend"
+                                    pixmap: "~/../images/sort.svg"
+                                    scale: "scale"
+                                    size: "e,e"
+                                    transparent: "1"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_label_medium"
+                                    halign: "left"
+                                    name: "sort_mode"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    valign: "center"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - ePixmap:
+                                    alphatest: "blend"
+                                    pixmap: "~/../images/hardisk.svg"
+                                    scale: "scale"
+                                    size: "e,e"
+                                    transparent: "1"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_label_medium"
+                                    halign: "left"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "DiskSpace"
+                                    transparent: "1"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "COCDiskSpaceInfo"
+                                          text: "SpaceInfo"
+          - cell: {colspan: 4}
+      - row:
+          # the movies, their pager, the loading icon
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_MovieList"
+                    position: "0,0"
+                    width: "e"
+                    height: "e"
+                - table:
+                    columns: ["*"]
+                    rows: ["*", 25]
+                    body:
+                      - row:
+                          - cell: {}
+                      - row:
+                          - cell:
+                              children:
+                                - include:
+                                    file: "screenpart_Pager"
+                                    position: "0,0"
+                                    width: "e"
+                                    height: "25"
+                                    connection: "list"
+                - table:
+                    columns: [100]
+                    rows: [100]
+                    padding: "529,0,301,0"
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    name: "pic_loading"
+                                    size: "e,e"
+                                    zPosition: "3"
+          - cell: {}
+          # the line
+          - cell:
+              children:
+                - eLabel:
+                    backgroundColor: "md_outline_variant"
+                    zPosition: "-5"
+          - cell: {}
+          # the details of the movie
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_MovieDetails"
+                    position: "0,0"
+                    width: "e"
+                    height: "e"

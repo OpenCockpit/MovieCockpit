@@ -1,0 +1,9 @@
+screen:
+  name: "MovieCockpit"
+  children:
+    - include:
+        file: "screenpart_ScreenFull"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        content: "screenpart_MovieCockpitBody"

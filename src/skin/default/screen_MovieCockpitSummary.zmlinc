@@ -1,0 +1,16 @@
+screen:
+  name: "MovieCockpitSummary"
+  position: "fill"
+  resolution: "396,240"
+  children:
+    - include:
+        file: "screenpart_LCDBackground"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        imagepath: "~/../images"
+    - include:
+        file: "screenpart_MovieCockpitSummaryBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

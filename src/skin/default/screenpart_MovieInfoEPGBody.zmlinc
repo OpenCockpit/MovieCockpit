@@ -1,0 +1,129 @@
+# the EPG information of a movie: the date, the start and the end time, the duration in a line; the description under it, the
+# running text of the whole description under that 
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: [250, 471, 100, 30, 110, "*", 250]
+    rows: [46, "*"]
+    spacing: "0,7"
+    body:
+      - row:
+          # the date
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "ServiceTime"
+                          text: "StartTime"
+                      - convert:
+                          type: "ClockToText"
+                          text: "ShortDate"
+          - cell: {}
+          # the start time
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    halign: "right"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "ServiceTime"
+                          text: "StartTime"
+                      - convert:
+                          type: "ClockToText"
+                          text: "Default"
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    halign: "center"
+                    render: "FixedLabel"
+                    source: "Service"
+                    text: "-"
+                    transparent: "1"
+                    valign: "center"
+          # the end time
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "ServiceTime"
+                          text: "EndTime"
+                      - convert:
+                          type: "ClockToText"
+                          text: "Default"
+          - cell: {}
+          # the duration
+          - cell:
+              children:
+                - widget:
+                    font: "$md_title_large"
+                    halign: "right"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "ServiceTime"
+                          text: "Duration"
+                      - convert:
+                          type: "ClockToText"
+                          text: "InMinutes"
+      - row:
+          # the description, the running text
+          - cell:
+              colspan: 7
+              children:
+                - table:
+                    columns: ["*"]
+                    rows: [46, "*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_title_large"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "Service"
+                                    transparent: "1"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "COCEventName"
+                                          text: "Description"
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_body_large"
+                                    foregroundColor: "md_on_surface_variant"
+                                    options: "movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100"
+                                    render: "COCRunningText"
+                                    size: "e,e"
+                                    size2: "1672,661"
+                                    source: "Service"
+                                    transparent: "1"
+                                    children:
+                                      - convert:
+                                          type: "COCEventName"
+                                          text: "ShortAndExtendedDescription"

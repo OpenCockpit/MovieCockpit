@@ -1,0 +1,24 @@
+- param: {name: "width"}
+- param: {name: "height"}
+- list:
+    backgroundColorSelected: "$backgroundColorSelected"
+    foregroundColorSelected: "$foregroundColorSelected"
+    itemCornerRadiusSelected: "$radius_item"
+    position: "0,0"
+    size: "$width,$height/$list_item_height*$list_item_height"
+    source: "list"
+    converter: "COCTemplatedMultiContentEx"
+    fonts: ["$md_body_large"]
+    item:
+      height: "$list_item_height"
+      columns: [5, 360, 55, 1236, "*"]
+      body:
+        - row:
+            - cell: {}
+            - cell:
+                children:
+                  - text: {flags: RT_VALIGN_CENTER, value: 0}
+            - cell: {}
+            - cell:
+                children:
+                  - text: {flags: RT_VALIGN_CENTER, value: 1}

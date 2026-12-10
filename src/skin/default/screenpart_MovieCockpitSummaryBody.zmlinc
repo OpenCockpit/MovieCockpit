@@ -1,0 +1,89 @@
+# the content of the screen MovieCockpitSummary
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width-4"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*", 70]
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$F_medium"
+                    halign: "center"
+                    render: "Label"
+                    source: "parent.Service"
+                    transparent: "1"
+                    valign: "center"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "ServiceName"
+                          text: "Name"
+      - row:
+          - cell:
+              children:
+                - table:
+                    columns: [220, "*"]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$F_bigger"
+                                    halign: "left"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "parent.Service"
+                                    transparent: "1"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "COCMovieInfo"
+                                          text: "FileSize"
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$F_bigger"
+                                    halign: "right"
+                                    render: "Label"
+                                    size: "e,e"
+                                    source: "parent.Service"
+                                    transparent: "1"
+                                    valign: "center"
+                                    children:
+                                      - convert:
+                                          type: "COCMovieInfo"
+                                          text: "MovieDuration"
+# while the list loads (Loading.py): the background covers the movie info, the spinner is on top of it
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    name: "background"
+                    zPosition: "3"
+                - table:
+                    columns: ["*", 54, "*"]
+                    rows: ["*", 54, "*"]
+                    body:
+                      - row:
+                          - cell: {}
+                      - row:
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    name: "lcd_pic_loading"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    zPosition: "4"
