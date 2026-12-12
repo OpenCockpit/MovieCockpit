@@ -99,24 +99,6 @@
                     position: "0,0"
                     width: 440
                     height: 51
-                - table:
-                    columns: [49]
-                    rows: [22]
-                    padding: "462,0,16,0"
-                    body:
-                      - row:
-                          - cell:
-                              children:
-                                - widget:
-                                    pixmap: "icons/rec2.png"
-                                    render: "Pixmap"
-                                    size: "e,e"
-                                    source: "session.RecordState"
-                                    zPosition: "2"
-                                    children:
-                                      - convert:
-                                          type: "ConditionalShowHide"
-                                          text: "Blink,4000,1000"
           - cell:
               colspan: 3
               children:
@@ -277,5 +259,5 @@
                 - include:
                     file: "$endtime_part"
                     position: "0,0"
-                    width: "e-2"
+                    width: "e"
                     height: "e"
