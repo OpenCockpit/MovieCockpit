@@ -1,0 +1,25 @@
+skin:
+  children:
+    - include:
+        file: "globals"
+    - include:
+        file: "display_globals"
+    - include:
+        file: "screen_MovieCockpit"
+    - include:
+        file: "screen_MovieCockpitSummary"
+    - include:
+        file: "screen_MovieInfoEPG"
+    - include:
+        file: "screen_RecordingInfo"
+    - include:
+        file: "screen_FileManagerProgress"
+    - include:
+        file: "screen_CockpitPlayer"
+        imagepath: "/usr/lib/enigma2/python/Plugins/SystemPlugins/ComponentsCockpit/skin/images"
+    - include:
+        file: "screen_CockpitPlayerSummary"
+    - include:
+        file: "screen_ScreenPVRState"
+    - include:
+        file: "screen_BufferingProgress"
