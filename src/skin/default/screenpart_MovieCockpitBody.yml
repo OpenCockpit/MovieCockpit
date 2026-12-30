@@ -1,4 +1,4 @@
-# MovieCockpit: the sort mode and the disk space over the list; under them the list of the movies with
+# MovieCockpit: the sort mode, the list mode and the disk space over the list; under them the list of the movies with
 # its pager (the loading icon over it), a line, the details of the movie (screenpart_MovieDetails)
 - param: {name: "size"}
 - table:
@@ -8,11 +8,11 @@
     spacing: "0,12"
     body:
       - row:
-          # the sort mode, the disk space
+          # the sort mode, the list mode, the disk space
           - cell:
               children:
                 - table:
-                    columns: [38, 12, 510, 10, 38, 12, 580]
+                    columns: [38, 12, 280, 20, 270, 10, 38, 12, 520]
                     rows: ["*"]
                     body:
                       - row:
@@ -22,7 +22,6 @@
                                     alphatest: "blend"
                                     pixmap: "~/../images/sort.svg"
                                     scale: "scale"
-                                    size: "e,e"
                                     transparent: "1"
                           - cell: {}
                           - cell:
@@ -31,7 +30,15 @@
                                     font: "$md_label_medium"
                                     halign: "left"
                                     name: "sort_mode"
-                                    size: "e,e"
+                                    transparent: "1"
+                                    valign: "center"
+                          - cell: {}
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_label_medium"
+                                    halign: "left"
+                                    name: "list_mode"
                                     transparent: "1"
                                     valign: "center"
                           - cell: {}
@@ -41,7 +48,6 @@
                                     alphatest: "blend"
                                     pixmap: "~/../images/hardisk.svg"
                                     scale: "scale"
-                                    size: "e,e"
                                     transparent: "1"
                           - cell: {}
                           - cell:
@@ -50,7 +56,6 @@
                                     font: "$md_label_medium"
                                     halign: "left"
                                     render: "Label"
-                                    size: "e,e"
                                     source: "DiskSpace"
                                     transparent: "1"
                                     valign: "center"
@@ -65,8 +70,6 @@
               children:
                 - include:
                     file: "screenpart_MovieList"
-                    position: "0,0"
-                    size: "e,e"
                 - table:
                     columns: ["*"]
                     rows: ["*", 25]
@@ -78,8 +81,7 @@
                               children:
                                 - include:
                                     file: "screenpart_Pager"
-                                    position: "0,0"
-                                    size: "e,25"
+                                    size: "100%,25"
                                     connection: "list"
                 - table:
                     columns: [100]
@@ -92,7 +94,6 @@
                                 - widget:
                                     alphatest: "blend"
                                     name: "pic_loading"
-                                    size: "e,e"
                                     zPosition: "3"
           - cell: {}
           # the line
@@ -107,5 +108,3 @@
               children:
                 - include:
                     file: "screenpart_MovieDetails"
-                    position: "0,0"
-                    size: "e,e"

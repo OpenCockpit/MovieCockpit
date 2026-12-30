@@ -705,6 +705,18 @@ msgstr "Al suo interno è in corso una registrazione, non è stato modificato nu
 msgid "A folder cannot be moved or copied into itself"
 msgstr "Una cartella non può essere spostata o copiata in se stessa"
 
+msgid "Movies only"
+msgstr "Solo film"
+
+msgid "Folders first"
+msgstr "Prima le cartelle"
+
+msgid "All movies"
+msgstr "Tutti i film"
+
+msgid "Movies and folders mixed"
+msgstr "Film e cartelle insieme"
+
 msgid "Infobar/Play"
 msgstr ""
 

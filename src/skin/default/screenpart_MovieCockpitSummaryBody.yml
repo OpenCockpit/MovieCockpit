@@ -34,7 +34,6 @@
                                     font: "$F_medium"
                                     halign: "left"
                                     render: "Label"
-                                    size: "e,e"
                                     source: "parent.Service"
                                     transparent: "1"
                                     valign: "center"
@@ -48,7 +47,6 @@
                                     font: "$F_medium"
                                     halign: "right"
                                     render: "Label"
-                                    size: "e,e"
                                     source: "parent.Service"
                                     transparent: "1"
                                     valign: "center"
@@ -81,6 +79,5 @@
                                 - widget:
                                     alphatest: "blend"
                                     name: "lcd_pic_loading"
-                                    size: "e,e"
                                     transparent: "1"
                                     zPosition: "4"

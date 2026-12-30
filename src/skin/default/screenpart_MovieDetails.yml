@@ -57,7 +57,7 @@
                     font: "$md_title_medium_emphasized"
                     noWrap: "1"
                     render: "Label"
-                    size: "e,40"
+                    size: "100%,40"
                     source: "Service"
                     transparent: "1"
                     valign: "center"

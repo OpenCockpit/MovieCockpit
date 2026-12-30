@@ -349,6 +349,18 @@ msgstr "Darin läuft eine Aufnahme, es wurde nichts geändert"
 msgid "A folder cannot be moved or copied into itself"
 msgstr "Ein Ordner kann nicht in sich selbst verschoben oder kopiert werden"
 
+msgid "Movies only"
+msgstr "Nur Filme"
+
+msgid "Folders first"
+msgstr "Ordner zuerst"
+
+msgid "All movies"
+msgstr "Alle Filme"
+
+msgid "Movies and folders mixed"
+msgstr "Filme und Ordner gemischt"
+
 msgid "Archive source"
 msgstr "Archivierungs-Quelle"
 

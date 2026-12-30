@@ -25,9 +25,9 @@ from .CockpitContextMenu import CockpitContextMenu, MENU_FUNCTIONS, MENU_PLUGINS
 from .RecordingUtils import isRecording, isRecordingIn, isDownloadRecording, getRecordingsBelow, stopRecording
 from .CutList import CutList
 from .FileManagerUtils import FILE_OP_DELETE, FILE_OP_MOVE, FILE_OP_COPY, FILE_OP_LOAD, FILE_OP_ERROR_NO_DISKSPACE, FILE_OP_ERROR, FILE_OP_ERROR_RECORDING, FILE_OP_ERROR_INTO_ITSELF
-from .FileManagerUtils import FILE_TYPE_DIR, FILE_TYPE_LINK, FILE_IDX_DIR, FILE_IDX_TYPE, FILE_IDX_PATH, FILE_IDX_EXT, FILE_IDX_NAME
+from .FileManagerUtils import FILE_TYPE_DIR, FILE_TYPE_LINK, FILE_IDX_TYPE, FILE_IDX_PATH, FILE_IDX_EXT, FILE_IDX_NAME
 from .ServiceUtils import ALL_VIDEO, getService
-from .ConfigInit import sort_modes
+from .ConfigInit import list_modes, sort_modes
 from .MovieInfoEPG import MovieInfoEPG
 from .CockpitPlayer import CockpitPlayer
 from .MovieList import MovieList
@@ -129,6 +129,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
 
         self["actions"] = self.initActions(self)
         self["sort_mode"] = Label()
+        self["list_mode"] = Label()
         self.loading = Loading(self, self.summaries)
 
         self["Service"] = COCServiceEvent(self.movie_list)
@@ -186,7 +187,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         logger.debug("return_dir: %s, return_path: %s",
                      self.return_dir, self.return_path)
         self.movie_list.loadList(self.return_dir, self.return_path)
-        self.setTrashcanActions(self, self.movie_list.getCurrentDir())
+        self.setTrashcanActions(self, self.movie_list.getListDir())
         self.updateInfo()
         return
 
@@ -215,7 +216,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         self.close(self.session, reload_moviecockpit)
 
     def goUp(self):
-        current_dir = self.movie_list.getCurrentDir()
+        current_dir = self.movie_list.getListDir()
         bookmarks = MountCockpit.getInstance().getMountedBookmarks(ID)
         if current_dir not in bookmarks:
             target_dir = os.path.dirname(current_dir)
@@ -325,6 +326,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         logger.debug("...")
         self.delay_timer.stop()
         self["Service"].newService(None)
+        self.updateListModeDisplay()  # for an empty list as well: another mode may be the reason
         if self.movie_list.file_list:
             self.updateTitle()
             self.updateSortModeDisplay()
@@ -366,6 +368,9 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         sort_mode = self.movie_list.getSortMode(self.return_dir)
         self["sort_mode"].setText(sort_modes[sort_mode][1])
 
+    def updateListModeDisplay(self):
+        self["list_mode"].setText(list_modes.get(self.movie_list.list_content, ""))
+
     def toggleSortMode(self):
         self.movie_list.toggleSortMode(self.return_dir)
         self.movie_list.loadList(self.return_dir, self.return_path)
@@ -399,14 +404,14 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
             afile = self.movie_list.file_list[index]
             if afile:
                 self.return_path = afile[FILE_IDX_PATH]
-                self.return_dir = afile[FILE_IDX_DIR]
+                self.return_dir = self.movie_list.getListDir()
         return selection_list
 
     def selectionChanged(self):
         afile = self.movie_list.getCurrentSelection()
         if afile:
             self.return_path = afile[FILE_IDX_PATH]
-            self.return_dir = afile[FILE_IDX_DIR]
+            self.return_dir = self.movie_list.getListDir()
         logger.debug("self.return_dir: %s, self.return_path: %s",
                      self.return_dir, self.return_path)
         self.updateInfo()
@@ -453,7 +458,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
     def openContextMenu(self):
         self.menu(
             MENU_FUNCTIONS,
-            self.movie_list.getCurrentDir(),
+            self.movie_list.getListDir(),
             None
         )
 
@@ -463,7 +468,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
         service = getService(afile[FILE_IDX_PATH], afile[FILE_IDX_NAME]) if afile else None
         self.menu(
             MENU_PLUGINS,
-            self.movie_list.getCurrentDir(),
+            self.movie_list.getListDir(),
             service
         )
 
@@ -493,7 +498,7 @@ class MovieCockpit(Screen, HelpableScreen, CockpitContextMenu, Actions, CutList)
     def createDir(self, dirname):
         logger.info("dirname: %s, return_path: %s", dirname, self.return_path)
         # in the folder of the selected entry, or in the one shown when nothing is selected (empty folder): not relative to the working directory
-        parent_dir = os.path.dirname(self.return_path) if self.return_path else self.movie_list.getCurrentDir()
+        parent_dir = os.path.dirname(self.return_path) if self.return_path else self.movie_list.getListDir()
         if dirname and parent_dir:
             adir = os.path.join(parent_dir, dirname)
             logger.debug("adir: %s", adir)

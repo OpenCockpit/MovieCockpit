@@ -57,6 +57,7 @@ class MovieList(List, Sorting, ServiceCenter):
         self.lock_list = {}
         self.file_list_index = {}
         self.load_dir = ""
+        self.flat = False
 
         self.show_dirs = False
         self.insert_dirs = False
@@ -65,8 +66,9 @@ class MovieList(List, Sorting, ServiceCenter):
         self.setListContent()
 
         # Normal rows leave the colors unset, so the list's own (skin) colors apply. Only these two states need to
-        # stand out, and their colors are the skin's - there are no user settings for them.
-        self.recording_color = parseColor("md_error").argb()
+        # stand out, and there are no user settings for their colors. A recording is a strong red on purpose: the skin's
+        # md_error is a soft pink.
+        self.recording_color = parseColor("#00ff4040").argb()
         self.selection_color = parseColor("md_key_yellow").argb()
         # The selected row is light grey (the inverse selection of the Material style), where those light colors can
         # hardly be seen: it gets dark ones of the same meaning.
@@ -142,35 +144,7 @@ class MovieList(List, Sorting, ServiceCenter):
         self.setListContent()
         self.loadList()
 
-    # move functions
-
-    def moveUp(self, n=1):
-        for _i in range(int(n)):
-            self.up()
-
-    def moveDown(self, n=1):
-        for _i in range(int(n)):
-            self.down()
-
-    def pageUp(self):
-        try:
-            instance = self.master.master.instance
-            instance.moveSelection(instance.pageUp)
-        except AttributeError:
-            pass
-
-    def pageDown(self):
-        try:
-            instance = self.master.master.instance
-            instance.moveSelection(instance.pageDown)
-        except AttributeError:
-            pass
-
-    def moveTop(self):
-        self.top()
-
-    def moveEnd(self):
-        self.bottom()
+    # move functions (up, down, pageUp, pageDown, top and bottom are those of List)
 
     def moveToIndex(self, index):
         self.index = index
@@ -180,15 +154,14 @@ class MovieList(List, Sorting, ServiceCenter):
         self.moveToIndex(index)
         return index
 
-    def moveBouquetPlus(self):
-        self.moveTop()
-
-    def moveBouquetMinus(self):
-        self.moveEnd()
-
     def moveToInitialSelection(self, selection_path):
         logger.info("selection_path: %s", selection_path)
         index = self.moveToPath(selection_path)
+        if index < 0:
+            # a movie that was shown in place of its folder: the folder, if that is what the list shows now
+            index = self.getFileIndex(os.path.dirname(selection_path))
+            if index > -1:
+                self.moveToIndex(index)
         if index < 0:
             if self.list_content == 3:
                 if config.plugins.moviecockpit.trashcan_show.value:
@@ -256,7 +229,7 @@ class MovieList(List, Sorting, ServiceCenter):
             self.unselectPath(path)
         else:
             self.selectPath(path)
-        self.moveDown()
+        self.down()
 
     # list functions
 
@@ -274,6 +247,12 @@ class MovieList(List, Sorting, ServiceCenter):
             directory = current_selection[FILE_IDX_DIR]
         logger.debug("directory: %s", directory)
         return directory
+
+    def getListDir(self):
+        """The folder that is shown, which is what a reload has to load. getCurrentDir() is the folder of the selected entry: another one if
+        that is the only movie of a subfolder, shown in place of it (filterDirList). The flat list of all movies has no folder of its own: there
+        it is the one of the movie, where the other kinds of list go on."""
+        return self.getCurrentDir() if self.flat else self.load_dir
 
     def getFile(self, path):
         afile = []
@@ -378,14 +357,17 @@ class MovieList(List, Sorting, ServiceCenter):
         logger.info("load_dir: %s, selection_path: %s",
                     load_dir, selection_path)
         if load_dir is None:
-            load_dir = self.getCurrentDir()
-        if self.recursive and not isInTrashcan(load_dir):
+            load_dir = self.getListDir()
+        flat = self.recursive and not isInTrashcan(load_dir)
+        if flat:
             load_dir = MountCockpit.getInstance().getHomeDir(ID)
         if selection_path is None:
             selection_path = self.getCurrentPath()
 
         logger.info("load_dir: %s, selection_path: %s",
                     load_dir, selection_path)
+        self.load_dir = load_dir    # before the list is set: that calls selectionChanged, which asks for it (getListDir)
+        self.flat = flat
         self.lock_list = FileManager.getInstance(ID).getLockList()
         self.selection_list = []
         header_list = []
@@ -427,7 +409,6 @@ class MovieList(List, Sorting, ServiceCenter):
         self.invalidateEntry(transient_selected_index)
         self.moveToInitialSelection(selection_path)
         self.setSelectedIndex(self.getIndex())
-        self.load_dir = load_dir
 
     # list build function
 

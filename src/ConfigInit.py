@@ -51,6 +51,15 @@ sort_modes = {
 }
 
 
+# what the list shows (list_content, see MovieList.setListContent), as displayed over the list
+list_modes = {
+    0: _("Movies only"),  # the movies of the folder
+    1: _("Folders first"),  # the folders, under them the movies
+    2: _("All movies"),  # those of all folders, in one list
+    3: _("Movies and folders mixed")  # sorted together, a folder with a single movie is shown as the movie
+}
+
+
 choices_sort = [(k, v[1]) for k, v in list(sort_modes.items())]
 
 

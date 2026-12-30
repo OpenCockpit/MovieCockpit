@@ -5,5 +5,3 @@ screen:
   children:
     - include:
         file: "screenpart_BufferingProgressBody"
-        position: "0,0"
-        size: "$size"

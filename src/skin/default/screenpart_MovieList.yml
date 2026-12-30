@@ -10,7 +10,7 @@
     source: "list"
     converter: "TemplatedMultiContent"
     item:
-      size: "e,52"
+      size: "100%,52"
       padding: "10,10"
       fonts: ["$md_body_large", "$md_body_small"]
       columns: [45, 70, "*", 110, 185]
@@ -27,12 +27,12 @@
             # its name
             - cell:
                 children:
-                  - text: {size: "e-15,e", font: "$md_body_large", flags: RT_HALIGN_LEFT|RT_VALIGN_CENTER, value: 20, color: {call: MultiContentTemplateColor, args: [25]}, color_sel: {call: MultiContentTemplateColor, args: [26]}}
+                  - text: {size: "100%-15,100%", font: "$md_body_large", flags: RT_HALIGN_LEFT|RT_VALIGN_CENTER, value: 20, color: {call: MultiContentTemplateColor, args: [25]}, color_sel: {call: MultiContentTemplateColor, args: [26]}}
             # its progress: watched, being recorded, cut - one of the three is drawn
             - cell:
                 children:
                   - progress: {position: "0,center", size: "90,14", value: -22, borderWidth: 1, foreColor: "md_on_surface_variant", foreColorSelected: "md_inverse_on_surface", backColor: "md_surface_container_high", backColorSelected: "md_outline"}
-                  - progress: {position: "0,center", size: "90,14", value: -27, borderWidth: 1, foreColor: "md_error", foreColorSelected: "md_inverse_error", backColor: "md_surface_container_high", backColorSelected: "md_outline"}
+                  - progress: {position: "0,center", size: "90,14", value: -27, borderWidth: 1, foreColor: "#00ff4040", foreColorSelected: "md_inverse_error", backColor: "md_surface_container_high", backColorSelected: "md_outline"}
                   - progress: {position: "0,center", size: "90,14", value: -28, borderWidth: 1, foreColor: "md_key_yellow", foreColorSelected: "md_inverse_warning", backColor: "md_surface_container_high", backColorSelected: "md_outline"}
             # its date and length
             - cell:

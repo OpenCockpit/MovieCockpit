@@ -5,10 +5,6 @@ screen:
   children:
     - include:
         file: "screenpart_LCDBackground"
-        position: "0,0"
-        size: "$size"
         imagepath: "~/../images"
     - include:
         file: "screenpart_MovieCockpitSummaryBody"
-        position: "0,0"
-        size: "$size"

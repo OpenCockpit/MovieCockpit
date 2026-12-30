@@ -351,6 +351,18 @@ msgstr ""
 msgid "A folder cannot be moved or copied into itself"
 msgstr ""
 
+msgid "Movies only"
+msgstr ""
+
+msgid "Folders first"
+msgstr ""
+
+msgid "All movies"
+msgstr ""
+
+msgid "Movies and folders mixed"
+msgstr ""
+
 msgid "Archive source"
 msgstr ""
 
