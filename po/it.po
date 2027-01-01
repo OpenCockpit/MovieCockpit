@@ -717,6 +717,21 @@ msgstr "Tutti i film"
 msgid "Movies and folders mixed"
 msgstr "Film e cartelle insieme"
 
+msgid "Skip ad break"
+msgstr "Salta la pubblicità"
+
+msgid "No channel logo found in this recording."
+msgstr "Nessun logo del canale trovato in questa registrazione."
+
+msgid "No ad break found here."
+msgstr "Nessuna pubblicità trovata qui."
+
+msgid "The end of the ad break was not found."
+msgstr "La fine della pubblicità non è stata trovata."
+
+msgid "The ad break can't be skipped in this recording."
+msgstr "La pubblicità non può essere saltata in questa registrazione."
+
 msgid "Infobar/Play"
 msgstr ""
 

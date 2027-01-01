@@ -1,0 +1,38 @@
+# A body of two parts next to each other, with a small gap between them: the two parts fill the surface of the window, up to its edges, each with
+# rounded corners; the gap has the color of the header and the footer.
+# The screen hands in the left part (left_part=, mostly the list) and the right one (right_part=, mostly what belongs to the selected
+# entry): screenpart_<screen>BodyLeft and screenpart_<screen>BodyRight. Each gets the size of its place; the content is panel_padding from
+# the gap, and from the edges of the window as far as in every other body.
+# panel_top and panel_bottom are how far the two parts reach over the body, by default to the header and the footer of a large window (in a full
+# one: $window_full_padding_top, $window_full_padding_bottom). What is over or under them in the same body lies on a screenpart_BodyPanel.
+- param: {name: "size"}
+- param: {name: "left_part"}
+- param: {name: "right_part"}
+- param: {name: "left_width", default: "$width*2//3-24"}
+- param: {name: "panel_top", default: "$window_large_padding_top"}
+- param: {name: "panel_bottom", default: "$window_large_padding_bottom"}
+# the gap: what the two parts leave free of it
+- eLabel:
+    backgroundColor: "$panel_gap_color"
+    position: "-$window_padding_x,-($panel_top)"
+    size: "$width+2*$window_padding_x,$height+$panel_top+$panel_bottom"
+    zPosition: "-9"
+- eLabel:
+    backgroundColor: "$panel_color"
+    cornerRadius: "$radius_window_inner"
+    position: "-$window_padding_x,-($panel_top)"
+    size: "$window_padding_x+$left_width+$panel_padding,$height+$panel_top+$panel_bottom"
+    zPosition: "-8"
+- eLabel:
+    backgroundColor: "$panel_color"
+    cornerRadius: "$radius_window_inner"
+    position: "$left_width+$panel_padding+$panel_gap,-($panel_top)"
+    size: "$width-($left_width)-$panel_padding-$panel_gap+$window_padding_x,$height+$panel_top+$panel_bottom"
+    zPosition: "-8"
+- include:
+    file: "$left_part"
+    size: "$left_width,$height"
+- include:
+    file: "$right_part"
+    position: "$left_width+2*$panel_padding+$panel_gap,0"
+    size: "$width-($left_width)-2*$panel_padding-$panel_gap,$height"

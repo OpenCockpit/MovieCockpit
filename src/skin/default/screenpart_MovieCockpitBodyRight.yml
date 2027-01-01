@@ -1,9 +1,11 @@
 # the details of a movie: the cover, the title, the duration; the description (one line), over it the running text of the whole
-# description (it starts at the same place)
+# description (it starts at the same place). It ends with the list of the left part (38 + 12 for the line over the list, 16 rows of 52), its
+# last line beside the one of the last row: COCRunningText cuts the height to whole lines of 27, and 2 px higher they meet.
+# size2 is the area under the one line: 54 less high
 - param: {name: "size"}
 - table:
     columns: [630]
-    rows: [375, 80, 40, 345]
+    rows: [375, 80, 40, 38+12+16*52-375-80-40]
     body:
       - row:
           # the cover
@@ -68,8 +70,10 @@
                 - widget:
                     font: "$md_body_small"
                     options: "movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100"
+                    position: "0,-2"
                     render: "COCRunningText"
-                    size2: "630,290"
+                    size: "100%,$cheight+2"
+                    size2: "630,335"
                     source: "Service"
                     transparent: "1"
                     children:

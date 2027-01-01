@@ -67,6 +67,9 @@
 			<convert type="ClockToText">Default</convert>
 		</widget>
 		<widget actionButtonsPos="farRight" addon="ScreenButtonsBar" backgroundColor="md_surface_container_high" connection="key_red,key_green,key_yellow,key_blue,key_play,key_previous,key_left,key_info,key_help,key_pvr,key_menu,key_text,VKeyIcon,key_next,key_right,key_0" font="Roboto;26" layoutStyle="fluid" pixmaps="key_red:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_red.png,key_green:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_green.png,key_yellow:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_yellow.png,key_blue:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_blue.png,key_play:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_play.png,key_info:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_info.png,key_help:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_help.png,key_pvr:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_pvr.png,key_menu:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_menu.png,key_text:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_text.png,VKeyIcon:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_text.png,key_previous:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_prev.png,key_next:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_next.png,key_left:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_left.png,key_right:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_right.png,key_0:/usr/lib/enigma2/python/Plugins/Extensions/MovieCockpit/skin/images/buttons/key_0.png" position="26,1032" size="1868,36" spacingActionColorGroups="60" spacingColor="120" spacingPixmapText="10" zPosition="10"/>
+		<eLabel backgroundColor="md_surface_container_high" position="2,62" size="1916,956" zPosition="-9"/>
+		<eLabel backgroundColor="md_surface" cornerRadius="14" position="2,62" size="1236,956" zPosition="-8"/>
+		<eLabel backgroundColor="md_surface" cornerRadius="14" position="1250,62" size="668,956" zPosition="-8"/>
 		<ePixmap alphatest="blend" pixmap="~/../images/sort.svg" position="26,86" scale="scale" size="38,38" transparent="1"/>
 		<widget font="Roboto;20" halign="left" name="sort_mode" position="76,86" size="280,38" transparent="1" valign="center"/>
 		<widget font="Roboto;20" halign="left" name="list_mode" position="376,86" size="270,38" transparent="1" valign="center"/>
@@ -93,19 +96,18 @@
 		</widget>
 		<widget addon="Pager" backgroundColor="md_surface" bubbletextFont="RobotoMedium;18" conditional="list" connection="list" maxPages="20" position="26,979" size="1200,25" transparent="1"/>
 		<widget alphatest="blend" name="pic_loading" position="555,437" size="100,100" zPosition="3"/>
-		<eLabel backgroundColor="md_outline_variant" position="1249,136" size="1,868" zPosition="-5"/>
-		<widget alphatest="blend" cornerRadius="12" position="1264,136" render="COCCover" size="630,375" source="Service" transparent="1"/>
-		<widget font="RobotoMedium;36" position="1264,511" render="Label" size="630,80" source="Service" transparent="1" valign="center" zPosition="2">
+		<widget alphatest="blend" cornerRadius="12" position="1262,86" render="COCCover" size="630,375" source="Service" transparent="1"/>
+		<widget font="RobotoMedium;36" position="1262,461" render="Label" size="630,80" source="Service" transparent="1" valign="center" zPosition="2">
 			<convert type="COCEventName">Name</convert>
 		</widget>
-		<widget font="RobotoMedium;30" position="1264,591" render="Label" size="280,40" source="Service" transparent="1" valign="center" zPosition="2">
+		<widget font="RobotoMedium;30" position="1262,541" render="Label" size="280,40" source="Service" transparent="1" valign="center" zPosition="2">
 			<convert type="ServiceTime">Duration</convert>
 			<convert type="ClockToText">InMinutes</convert>
 		</widget>
-		<widget font="RobotoMedium;30" noWrap="1" position="1264,631" render="Label" size="630,40" source="Service" transparent="1" valign="center">
+		<widget font="RobotoMedium;30" noWrap="1" position="1262,581" render="Label" size="630,40" source="Service" transparent="1" valign="center">
 			<convert type="COCEventName">Description</convert>
 		</widget>
-		<widget font="Roboto;26" options="movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100" position="1264,631" render="COCRunningText" size="630,345" size2="630,290" source="Service" transparent="1">
+		<widget font="Roboto;26" options="movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100" position="1262,579" render="COCRunningText" size="630,389" size2="630,335" source="Service" transparent="1">
 			<convert type="COCEventName">ShortAndExtendedDescription</convert>
 		</widget>
 	</screen>
